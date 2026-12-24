@@ -1,5 +1,7 @@
 package ru.practicum.shareit.item.storage;
 
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Repository;
 import ru.practicum.shareit.item.model.Item;
 
@@ -11,10 +13,11 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InMemoryItemStorage implements ItemStorage {
 
-    private final Map<Long, Item> items = new HashMap<>();
-    private final AtomicLong idCounter = new AtomicLong(1);
+    Map<Long, Item> items = new HashMap<>();
+    AtomicLong idCounter = new AtomicLong(1);
 
     @Override
     public Item create(Item item) {

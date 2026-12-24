@@ -1,5 +1,7 @@
 package ru.practicum.shareit.user.storage;
 
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Repository;
 import ru.practicum.shareit.user.User;
 
@@ -10,10 +12,11 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InMemoryUserStorage implements UserStorage {
 
-    private final Map<Long, User> users = new HashMap<>();
-    private final AtomicLong idCounter = new AtomicLong(1);
+    Map<Long, User> users = new HashMap<>();
+    AtomicLong idCounter = new AtomicLong(1);
 
     @Override
     public User create(User user) {
